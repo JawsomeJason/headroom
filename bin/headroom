@@ -1,0 +1,18 @@
+#!/bin/sh
+# headroom: prints the numbers, then "ok" (exit 0) if this Mac can take one more Claude worker, else "no: <reason>" (exit 1).
+# Remote: ssh <host> headroom
+# Usage: headroom [--version]
+[ "${1-}" = "--version" ] && { echo "headroom 0.1.0"; exit 0; }
+PER_WORKER_GB=4; MAX_FRACTION=80; MIN_DISK_GB=20
+total=$(( $(sysctl -n hw.memsize) / 1073741824 ))
+level=$(sysctl -n kern.memorystatus_vm_pressure_level)
+avail=$(vm_stat | awk '/Pages free/{f=$3} /Pages inactive/{i=$3} /Pages purgeable/{p=$3} END{printf "%d", (f+i+p)*16384/1073741824}')
+agents=$(ps -axo rss,command | awk '/[c]laude|[n]ode|[c]hrom|[v]itest/ {s+=$1} END {printf "%d", s/1048576}')
+disk=$(df -g / | tail -1 | awk '{print $4}')
+budget=$(( total * MAX_FRACTION / 100 ))
+echo "total=${total}GB agents=${agents}GB pressure=${level} available=${avail}GB disk=${disk}GB budget=${budget}GB"
+[ "$level" -gt 1 ] && { echo "no: memory pressure level $level (1 = normal)"; exit 1; }
+[ $(( agents + PER_WORKER_GB )) -gt "$budget" ] && { echo "no: agents ${agents}GB + ${PER_WORKER_GB}GB > ${budget}GB"; exit 1; }
+[ "$avail" -lt "$PER_WORKER_GB" ] && { echo "no: available ${avail}GB < ${PER_WORKER_GB}GB"; exit 1; }
+[ "$disk" -lt "$MIN_DISK_GB" ] && { echo "no: disk ${disk}GB < ${MIN_DISK_GB}GB"; exit 1; }
+echo ok
