@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stand-in for libexec/headroom-footprint; prints the captured byte count.
+cat "$HR_FIX/footprint"

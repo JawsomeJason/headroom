@@ -1,0 +1,7 @@
+# Steady state: hold N GB of hot memory for 50 s, average PSI some avg10 over the last 25 s.
+hold_gb,some_avg10_mean,some_avg10_max
+5.0,0.07,0.17
+6.0,0.00,0.00
+6.5,0.00,0.00
+7.0,0.00,0.00
+7.5,13.71,38.38

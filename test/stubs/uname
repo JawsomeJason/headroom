@@ -1,0 +1,2 @@
+#!/bin/sh
+cat "$HR_FIX/uname_s" 2>/dev/null || echo "${HR_UNAME:-Darwin}"

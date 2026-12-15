@@ -1,0 +1,312 @@
+    1 /sbin/launchd
+  255 /bin/zsh
+ 1313 node
+ 1351 /Users/jason/orca/workspaces/web-sdks/new-explainerdisclosure/node_modules/@esbuild/darwin-arm64/bin/esbuild
+ 1897 /Users/jason/orca/workspaces/web-sdks/new-explainerdisclosure/node_modules/@esbuild/darwin-arm64/bin/esbuild
+ 1917 /Users/jason/orca/workspaces/web-sdks/new-explainerdisclosure/node_modules/@esbuild/darwin-arm64/bin/esbuild
+ 3013 /Users/jason/.local/bin/claude
+ 3264 node
+ 3268 node
+ 3299 /Users/jason/.nvm/versions/node/v24.22.2/bin/node
+ 3546 node
+ 3570 node
+ 3594 node
+ 3780 node
+ 3806 node
+ 3833 node
+ 4048 node
+ 4445 node
+ 5176 node
+ 5444 /Users/jason/orca/workspaces/web-sdks/new-circularprogressbar/node_modules/@esbuild/darwin-arm64/bin/esbuild
+ 5695 /Users/jason/orca/workspaces/web-sdks/new-circularprogressbar/node_modules/@esbuild/darwin-arm64/bin/esbuild
+ 5920 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ 5944 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ 5945 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ 5947 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ 5948 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ 5949 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ 5950 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ 5951 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ 5952 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ 5954 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ 5955 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ 5956 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ 8577 node
+ 9289 node
+ 9434 /Users/jason/orca/workspaces/web-sdks/new-switch/node_modules/@esbuild/darwin-arm64/bin/esbuild
+ 9487 /Users/jason/.local/bin/claude
+ 9630 /Users/jason/orca/workspaces/web-sdks/new-switch/node_modules/@esbuild/darwin-arm64/bin/esbuild
+ 9813 node
+ 9816 node
+ 9828 /Users/jason/.nvm/versions/node/v24.22.2/bin/node
+ 9889 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ 9950 node
+ 9973 node
+ 9997 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ 9999 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+10005 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+10014 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+10016 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+10017 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+10018 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+10019 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+10020 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+10021 node
+10023 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+10024 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+10124 node
+10134 node
+10157 node
+16060 /Applications/Grok Bot.app/Contents/Frameworks/Electron Framework.framework/Helpers/chrome_crashpad_handler
+17399 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing
+17401 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/chrome_crashpad_handler
+17403 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/chrome_crashpad_handler
+17427 node
+17431 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper
+17432 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper
+17435 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper
+17439 /Users/jason/orca/workspaces/web-sdks/new-switch/node_modules/@esbuild/darwin-arm64/bin/esbuild
+17499 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer)
+17500 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer)
+17501 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer)
+17502 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer)
+17840 /Users/jason/orca/workspaces/web-sdks/new-switch/node_modules/@esbuild/darwin-arm64/bin/esbuild
+17846 /Users/jason/orca/workspaces/web-sdks/new-switch/node_modules/@esbuild/darwin-arm64/bin/esbuild
+18244 /bin/zsh
+18270 /bin/zsh
+18272 node
+18423 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer)
+18494 node
+19098 node
+19531 /Users/jason/orca/workspaces/web-sdks/roo-accordion/node_modules/@esbuild/darwin-arm64/bin/esbuild
+19966 /Users/jason/orca/workspaces/web-sdks/roo-accordion/node_modules/@esbuild/darwin-arm64/bin/esbuild
+20159 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+20199 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+20200 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+20205 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+20206 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+20208 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+20209 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+20210 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+20211 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+20212 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+20213 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+20214 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+25052 node
+25225 node
+25261 /Users/jason/orca/workspaces/web-sdks/new-switch/node_modules/@esbuild/darwin-arm64/bin/esbuild
+25428 /Users/jason/orca/workspaces/web-sdks/new-switch/node_modules/@esbuild/darwin-arm64/bin/esbuild
+25491 /Users/jason/orca/workspaces/web-sdks/new-switch/node_modules/@esbuild/darwin-arm64/bin/esbuild
+25958 node
+26898 /Users/jason/orca/workspaces/web-sdks/new-circularprogressbar/node_modules/@esbuild/darwin-arm64/bin/esbuild
+27949 /Users/jason/orca/workspaces/web-sdks/new-circularprogressbar/node_modules/@esbuild/darwin-arm64/bin/esbuild
+27960 /Users/jason/.local/bin/claude
+28276 node
+28279 node
+28298 /Users/jason/.nvm/versions/node/v24.22.2/bin/node
+28560 node
+28595 node
+28609 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+28618 node
+28657 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+28658 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+28661 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+28662 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+28663 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+28664 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+28665 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+28666 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+28667 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+28668 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+28669 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+28715 /bin/zsh
+28786 /bin/zsh
+28976 node
+29158 node
+29181 node
+30061 node
+31123 node
+31142 /opt/homebrew/Cellar/node/26.15.0/bin/node
+34291 node
+34392 /Users/jason/orca/workspaces/web-sdks/roo-accordion/node_modules/@esbuild/darwin-arm64/bin/esbuild
+34753 node
+34890 /Users/jason/.nvm/versions/node/v24.22.2/bin/node
+34895 /Users/jason/orca/workspaces/web-sdks/roo-accordion/node_modules/@esbuild/darwin-arm64/bin/esbuild
+34897 /Users/jason/orca/workspaces/web-sdks/new-switch/node_modules/@turbo/darwin-arm64/bin/turbo
+34924 /Users/jason/orca/workspaces/web-sdks/roo-accordion/node_modules/@esbuild/darwin-arm64/bin/esbuild
+35091 node
+35583 node
+35607 /Users/jason/orca/workspaces/web-sdks/new-switch/node_modules/@esbuild/darwin-arm64/bin/esbuild
+35687 /bin/zsh
+35846 /Users/jason/orca/workspaces/web-sdks/new-switch/node_modules/@esbuild/darwin-arm64/bin/esbuild
+36068 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+36071 (node)
+36094 /bin/zsh
+36096 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+36097 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+36103 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+36104 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+36105 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+36106 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+36108 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+36109 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+36111 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+36112 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+36113 /Users/jason/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell
+36152 /bin/zsh
+37910 /Users/jason/.local/bin/claude
+38289 node
+38290 node
+38307 /Users/jason/.nvm/versions/node/v24.22.2/bin/node
+38456 node
+38491 node
+38543 node
+38595 node
+38618 node
+38643 node
+45567 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing
+45616 node
+45619 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/chrome_crashpad_handler
+45621 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/chrome_crashpad_handler
+45634 /Users/jason/orca/workspaces/web-sdks/roo-accordion/node_modules/@esbuild/darwin-arm64/bin/esbuild
+45636 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper
+45637 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper
+45640 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper
+45771 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer)
+45773 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer)
+46187 /Users/jason/orca/workspaces/web-sdks/roo-accordion/node_modules/@esbuild/darwin-arm64/bin/esbuild
+46225 /Users/jason/orca/workspaces/web-sdks/roo-accordion/node_modules/@esbuild/darwin-arm64/bin/esbuild
+46492 /Users/jason/tdarr/node/Tdarr_Node
+47059 /Users/jason/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/145.0.7632.6/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer)
+48979 node
+49007 /Users/jason/orca/workspaces/web-sdks/new-circularprogressbar/node_modules/@esbuild/darwin-arm64/bin/esbuild
+49252 /Users/jason/orca/workspaces/web-sdks/new-circularprogressbar/node_modules/@esbuild/darwin-arm64/bin/esbuild
+49258 /Users/jason/orca/workspaces/web-sdks/new-circularprogressbar/node_modules/@esbuild/darwin-arm64/bin/esbuild
+49904 node
+49956 /Users/jason/orca/workspaces/web-sdks/new-roolink/node_modules/@esbuild/darwin-arm64/bin/esbuild
+50331 /Users/jason/orca/workspaces/web-sdks/new-roolink/node_modules/@esbuild/darwin-arm64/bin/esbuild
+50341 /Users/jason/orca/workspaces/web-sdks/new-roolink/node_modules/@esbuild/darwin-arm64/bin/esbuild
+53180 /Applications/Orca.app/Contents/Frameworks/Electron Framework.framework/Helpers/chrome_crashpad_handler
+53228 node
+53240 /Users/jason/orca/workspaces/web-sdks/roo-pilot-field-2/node_modules/@esbuild/darwin-arm64/bin/esbuild
+53379 /Users/jason/orca/workspaces/web-sdks/roo-pilot-field-2/node_modules/@esbuild/darwin-arm64/bin/esbuild
+53380 /Users/jason/orca/workspaces/web-sdks/roo-pilot-field-2/node_modules/@esbuild/darwin-arm64/bin/esbuild
+53756 node
+55534 chrome-devtools-mcp
+58100 /Users/jason/.local/bin/claude
+58740 node
+58743 node
+58765 /Users/jason/.nvm/versions/node/v24.22.2/bin/node
+58912 node
+59015 node
+59050 node
+59140 node
+59163 node
+59211 node
+62920 /Users/jason/.local/bin/claude
+63477 node
+63479 node
+63493 /Users/jason/.nvm/versions/node/v24.22.2/bin/node
+63727 node
+63760 node
+63778 node
+64112 node
+64121 node
+64122 node
+64298 node
+66785 /Users/jason/.local/bin/claude
+66903 node
+66905 node
+66921 /Users/jason/.nvm/versions/node/v24.22.2/bin/node
+66968 node
+66987 node
+67007 node
+67171 node
+67390 /opt/homebrew/opt/node/bin/node
+67391 /opt/homebrew/Cellar/node/26.13.1_3/bin/node
+67431 /opt/homebrew/Cellar/node/26.13.1_3/bin/node
+69878 /Users/jason/.local/bin/claude
+70282 node
+70284 node
+70297 /Users/jason/.nvm/versions/node/v24.22.2/bin/node
+70662 node
+70736 node
+70760 node
+71009 node
+71016 node
+71058 node
+71111 node
+71216 /Users/jason/orca/workspaces/web-sdks/new-alert/node_modules/@esbuild/darwin-arm64/bin/esbuild
+71428 node
+71528 /Users/jason/orca/workspaces/web-sdks/new-alert/node_modules/@esbuild/darwin-arm64/bin/esbuild
+71564 /Users/jason/orca/workspaces/web-sdks/new-alert/node_modules/@esbuild/darwin-arm64/bin/esbuild
+74241 node
+74267 /Users/jason/orca/workspaces/web-sdks/new-switch/node_modules/@esbuild/darwin-arm64/bin/esbuild
+74474 /Users/jason/orca/workspaces/web-sdks/new-switch/node_modules/@esbuild/darwin-arm64/bin/esbuild
+74482 /Users/jason/orca/workspaces/web-sdks/new-switch/node_modules/@esbuild/darwin-arm64/bin/esbuild
+76152 /Users/jason/.local/bin/claude
+76504 node
+76509 node
+76525 /Users/jason/.nvm/versions/node/v24.22.2/bin/node
+76623 node
+76739 node
+76766 node
+76918 node
+76942 node
+76967 node
+77309 node
+81892 /Users/jason/.local/bin/claude
+82236 node
+82239 node
+82258 /Users/jason/.nvm/versions/node/v24.22.2/bin/node
+82408 node
+82512 node
+82536 node
+82655 node
+82679 node
+82767 node
+82942 node
+83223 /bin/zsh
+85835 /Applications/1Password.app/Contents/Frameworks/Electron Framework.framework/Helpers/chrome_crashpad_handler
+90786 /Users/jason/.local/bin/claude
+94431 /Users/jason/.local/bin/claude
+94551 node
+94552 node
+94565 /Users/jason/.nvm/versions/node/v24.22.2/bin/node
+94771 node
+94805 node
+94821 node
+94954 node
+94977 node
+95000 node
+95060 node
+98449 node
+98456 /Users/jason/orca/workspaces/web-sdks/roo-toggle-button-group/node_modules/@esbuild/darwin-arm64/bin/esbuild
+98911 /Users/jason/orca/workspaces/web-sdks/roo-toggle-button-group/node_modules/@esbuild/darwin-arm64/bin/esbuild
+98960 /Users/jason/orca/workspaces/web-sdks/roo-toggle-button-group/node_modules/@esbuild/darwin-arm64/bin/esbuild
+99573 node
+99574 /Users/jason/orca/workspaces/web-sdks/roo-toggle-button-group/node_modules/@esbuild/darwin-arm64/bin/esbuild
+99787 /Users/jason/orca/workspaces/web-sdks/roo-toggle-button-group/node_modules/@esbuild/darwin-arm64/bin/esbuild
+99809 /Users/jason/orca/workspaces/web-sdks/roo-toggle-button-group/node_modules/@esbuild/darwin-arm64/bin/esbuild
+52723 /usr/bin/login
+52724 -/bin/zsh
+81795 /usr/bin/login
+81815 -/bin/zsh
+99942 /usr/bin/login
+99943 -/bin/zsh
+27868 /usr/bin/login
+27872 -/bin/zsh
+ 9459 /usr/bin/login
+ 9461 -/bin/zsh
+37793 /usr/bin/login
+37794 -/bin/zsh
+57884 /usr/bin/login
+57922 -/bin/zsh
+62844 /usr/bin/login
+62846 -/bin/zsh
+69792 /usr/bin/login
+69805 -/bin/zsh
+76027 /usr/bin/login
+76028 -/bin/zsh
+81749 /usr/bin/login
+81767 -/bin/zsh

@@ -1,0 +1,2 @@
+#!/bin/sh
+cat "$HR_FIX/ps"

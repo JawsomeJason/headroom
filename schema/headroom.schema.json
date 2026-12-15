@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JawsomeJason/headroom/blob/main/schema/headroom.schema.json",
+  "title": "headroom --json output, schema version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "version", "ok", "os", "reasons", "counters", "thresholds"],
+  "properties": {
+    "schema_version": { "const": 1, "description": "Bumps only on a breaking change to this shape." },
+    "version": { "type": "string", "description": "headroom release that wrote this." },
+    "ok": { "type": "boolean", "description": "True exactly when the exit status is 0." },
+    "os": { "enum": ["macos", "linux"] },
+    "reasons": {
+      "type": "array",
+      "description": "Every failing check. Empty when ok.",
+      "items": { "enum": ["pressure", "budget", "available", "disk"] }
+    },
+    "counters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_gb", "available_gb", "agents_gb", "disk_gb", "pressure"],
+      "properties": {
+        "total_gb": { "type": "number", "description": "Physical RAM." },
+        "available_gb": { "type": "number", "description": "macOS: (free + inactive + purgeable) pages. Linux: MemAvailable. Must be at least need_gb + reserve_gb." },
+        "agents_gb": { "type": "number", "description": "macOS: summed physical footprint, which includes compressed memory and can exceed RAM. Linux: summed PSS. Processes matching the pattern." },
+        "disk_gb": { "type": "number", "description": "Free space on /." },
+        "pressure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source", "value"],
+          "properties": {
+            "source": { "enum": ["level", "psi_some_avg10"], "description": "level: kern.memorystatus_vm_pressure_level (1 normal, 2 warn, 4 critical). psi_some_avg10: percent from /proc/pressure/memory." },
+            "value": { "type": "number" }
+          }
+        }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["need_gb", "reserve_gb", "max_fraction_pct", "min_disk_gb", "psi_max"],
+      "properties": {
+        "need_gb": { "type": "number" },
+        "reserve_gb": { "type": "number" },
+        "max_fraction_pct": { "type": "number" },
+        "min_disk_gb": { "type": "number" },
+        "psi_max": { "type": "number" }
+      }
+    }
+  }
+}

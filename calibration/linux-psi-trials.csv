@@ -1,0 +1,9 @@
+# One 2 GB "worker" start in a fresh 7.75 GiB Docker Desktop VM (Linux 7.0.14-linuxkit, 1 GB swap),
+# after `base_gb` of hot memory was already held. pre_* is read just before the start.
+base_gb,pre_mem_available_gb,pre_psi_some_avg10,start_stall_s,start_max_psi_some_avg10,outcome
+0,7.22,0.00,0.00,0.00,fine
+3,4.19,0.00,0.00,0.00,fine
+5,2.17,0.00,0.00,0.00,fine
+6,1.19,0.00,0.78,4.36,stalled
+6.5,0.77,0.16,,,killed
+7,0.33,0.49,,,killed
