@@ -2,7 +2,7 @@
 # headroom: prints the numbers, then "ok" (exit 0) if this Mac can take one more Claude worker, else "no: <reason>" (exit 1).
 # Remote: ssh <host> headroom
 # Usage: headroom [--version]
-[ "${1-}" = "--version" ] && { echo "headroom 0.1.0"; exit 0; }
+[ "${1-}" = "--version" ] && { echo "headroom 0.1.1"; exit 0; }
 PER_WORKER_GB=4; MAX_FRACTION=80; MIN_DISK_GB=20
 total=$(( $(sysctl -n hw.memsize) / 1073741824 ))
 level=$(sysctl -n kern.memorystatus_vm_pressure_level)
