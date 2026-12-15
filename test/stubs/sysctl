@@ -1,0 +1,6 @@
+#!/bin/sh
+case $2 in
+hw.memsize) cat "$HR_FIX/hw.memsize" ;;
+kern.memorystatus_vm_pressure_level) cat "$HR_FIX/pressure_level" ;;
+*) exit 1 ;;
+esac

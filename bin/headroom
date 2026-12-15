@@ -1,18 +1,196 @@
 #!/bin/sh
-# headroom: prints the numbers, then "ok" (exit 0) if this Mac can take one more Claude worker, else "no: <reason>" (exit 1).
-# Remote: ssh <host> headroom
-# Usage: headroom [--version]
-[ "${1-}" = "--version" ] && { echo "headroom 0.1.1"; exit 0; }
-PER_WORKER_GB=4; MAX_FRACTION=80; MIN_DISK_GB=20
-total=$(( $(sysctl -n hw.memsize) / 1073741824 ))
-level=$(sysctl -n kern.memorystatus_vm_pressure_level)
-avail=$(vm_stat | awk '/Pages free/{f=$3} /Pages inactive/{i=$3} /Pages purgeable/{p=$3} END{printf "%d", (f+i+p)*16384/1073741824}')
-agents=$(ps -axo rss,command | awk '/[c]laude|[n]ode|[c]hrom|[v]itest/ {s+=$1} END {printf "%d", s/1048576}')
-disk=$(df -g / | tail -1 | awk '{print $4}')
-budget=$(( total * MAX_FRACTION / 100 ))
-echo "total=${total}GB agents=${agents}GB pressure=${level} available=${avail}GB disk=${disk}GB budget=${budget}GB"
-[ "$level" -gt 1 ] && { echo "no: memory pressure level $level (1 = normal)"; exit 1; }
-[ $(( agents + PER_WORKER_GB )) -gt "$budget" ] && { echo "no: agents ${agents}GB + ${PER_WORKER_GB}GB > ${budget}GB"; exit 1; }
-[ "$avail" -lt "$PER_WORKER_GB" ] && { echo "no: available ${avail}GB < ${PER_WORKER_GB}GB"; exit 1; }
-[ "$disk" -lt "$MIN_DISK_GB" ] && { echo "no: disk ${disk}GB < ${MIN_DISK_GB}GB"; exit 1; }
-echo ok
+# headroom: does this machine have room for one more heavy process?
+# Exit 0 ok, 1 no room, 2 usage error, 3 unsupported OS. See headroom(1).
+VERSION=0.2.0
+SCHEMA_VERSION=1
+
+usage() {
+	cat <<'EOF'
+Usage: headroom [--json] [--quiet] [--need GB] [--help] [--version]
+
+Say whether this machine can take one more heavy process (for example an AI
+coding agent with a dev server) without memory pressure.
+
+Options:
+  --json               Print one JSON object (schema version 1) instead of text
+  -q, --quiet          Print nothing for the text format; the exit code answers
+  --need GB            Memory one more process needs (default 4, HEADROOM_NEED_GB)
+  --max-fraction PCT   Agents plus --need may use this percent of RAM
+                       (default 160 on macOS, 80 on Linux, HEADROOM_MAX_FRACTION)
+  --reserve GB         Reclaimable memory to keep free beyond --need (default 3 on
+                       macOS, 0 on Linux, HEADROOM_RESERVE_GB)
+  --min-disk GB        Free space needed on / (default 20, HEADROOM_MIN_DISK_GB)
+  --psi-max PCT        Linux: largest /proc/pressure/memory "some" avg10
+                       (default 1, HEADROOM_PSI_MAX)
+  --pattern REGEX      Process names that count as agents
+                       (default 'claude|node|chrom|vitest', HEADROOM_PATTERN)
+  -h, --help           Show this help
+  -V, --version        Show the version
+
+Exit status:
+  0  ok, there is room
+  1  no room
+  2  usage error
+  3  unsupported OS or kernel
+
+Flags beat HEADROOM_* environment variables, which beat the defaults.
+EOF
+}
+
+die_usage() {
+	echo "headroom: $1" >&2
+	echo "Try 'headroom --help'." >&2
+	exit 2
+}
+
+json=0 quiet=0
+need=${HEADROOM_NEED_GB:-4}
+fraction=${HEADROOM_MAX_FRACTION-}
+min_disk=${HEADROOM_MIN_DISK_GB:-20}
+reserve=${HEADROOM_RESERVE_GB-}
+psi_max=${HEADROOM_PSI_MAX:-1}
+pattern=${HEADROOM_PATTERN:-claude|node|chrom|vitest}
+
+while [ $# -gt 0 ]; do
+	case $1 in
+	--json) json=1 ;;
+	-q | --quiet) quiet=1 ;;
+	-h | --help)
+		usage
+		exit 0
+		;;
+	-V | --version)
+		echo "headroom $VERSION"
+		exit 0
+		;;
+	--need | --max-fraction | --min-disk | --reserve | --psi-max | --pattern)
+		[ $# -ge 2 ] || die_usage "$1 needs a value"
+		opt=$1
+		val=$2
+		shift
+		;;
+	--need=* | --max-fraction=* | --min-disk=* | --reserve=* | --psi-max=* | --pattern=*)
+		opt=${1%%=*}
+		val=${1#*=}
+		;;
+	*) die_usage "unknown argument: $1" ;;
+	esac
+	case ${opt-} in
+	--need) need=$val ;;
+	--max-fraction) fraction=$val ;;
+	--min-disk) min_disk=$val ;;
+	--reserve) reserve=$val ;;
+	--psi-max) psi_max=$val ;;
+	--pattern) pattern=$val ;;
+	esac
+	opt=
+	shift
+done
+
+for pair in "need:$need" "max-fraction:${fraction:-0}" "min-disk:$min_disk" "psi-max:$psi_max" "reserve:${reserve:-0}"; do
+	case ${pair#*:} in
+	'' | *[!0-9.]* | *.*.*) die_usage "${pair%%:*} must be a non-negative number, got '${pair#*:}'" ;;
+	esac
+done
+
+# HEADROOM_PROC lets tests point the Linux readers at a captured /proc tree.
+proc=${HEADROOM_PROC:-/proc}
+os=$(uname -s)
+disk_kb=$(df -Pk / | awk 'NR==2{print $4}')
+
+case $os in
+Darwin)
+	os=macos
+	reserve=${reserve:-3}
+	fraction=${fraction:-160}
+	total_b=$(sysctl -n hw.memsize)
+	level=$(sysctl -n kern.memorystatus_vm_pressure_level)
+	avail_b=$(vm_stat | awk '/page size of/{ps=$8} /^Pages free/{f=$3} /^Pages inactive/{i=$3} /^Pages purgeable/{p=$3} END{printf "%.0f", (f+i+p)*ps}')
+	libexec=${HEADROOM_LIBEXEC:-@LIBEXEC@}
+	case $libexec in @*) libexec=$(dirname "$0")/../libexec ;; esac
+	helper=${HEADROOM_FOOTPRINT_BIN:-$libexec/headroom-footprint}
+	if [ -x "$helper" ]; then
+		agents_b=$("$helper" "$pattern")
+	else
+		# Same number as proc_pid_rusage's ri_phys_footprint, but top takes ~0.7 s.
+		pids=$(ps -axo pid=,comm= | awk -v pat="$pattern" '$0 ~ pat {printf " %s", $1}')
+		agents_b=$(top -l 1 -stats pid,mem | awk -v pids="$pids " '
+			/^PID/ {on=1; next}
+			on && index(pids, " " $1 " ") {
+				m=$2; sub(/[+-]$/, "", m); u=substr(m, length(m)); n=m+0
+				if (u=="G") n*=1073741824; else if (u=="M") n*=1048576; else if (u=="K") n*=1024
+				s+=n
+			}
+			END {printf "%.0f", s}')
+	fi
+	pressure_name=level
+	pressure_val=$level
+	;;
+Linux)
+	os=linux
+	reserve=${reserve:-0}
+	fraction=${fraction:-80}
+	[ -r "$proc/pressure/memory" ] || {
+		echo "headroom: $proc/pressure/memory missing; this kernel has no PSI (need Linux 4.20+ with CONFIG_PSI)" >&2
+		exit 3
+	}
+	total_b=$(awk '/^MemTotal:/{printf "%.0f", $2*1024}' "$proc/meminfo")
+	avail_b=$(awk '/^MemAvailable:/{printf "%.0f", $2*1024}' "$proc/meminfo")
+	pressure_name=psi_some_avg10
+	pressure_val=$(awk '$1=="some"{for(i=2;i<=NF;i++) if($i ~ /^avg10=/){sub(/avg10=/,"",$i); print $i}}' "$proc/pressure/memory")
+	[ -n "$pressure_val" ] || {
+		echo "headroom: cannot parse $proc/pressure/memory" >&2
+		exit 3
+	}
+	# PSS from smaps_rollup splits shared pages fairly, so sums do not double count.
+	agents_b=$(
+		grep -alE "$pattern" "$proc"/[0-9]*/comm "$proc"/[0-9]*/cmdline 2>/dev/null | sed "s,/[a-z]*\$,," | sort -u | while read -r d; do
+			cat "$d/smaps_rollup" 2>/dev/null
+		done | awk '/^Pss:/{s+=$2} END{printf "%.0f", s*1024}'
+	)
+	;;
+*)
+	echo "headroom: unsupported OS: $os (macOS and Linux only)" >&2
+	exit 3
+	;;
+esac
+
+# One awk call makes every decision, so the thresholds live in one place.
+verdict=$(awk -v os="$os" -v total="$total_b" -v avail="$avail_b" -v agents="${agents_b:-0}" \
+	-v pv="$pressure_val" -v need="$need" -v frac="$fraction" -v disk_kb="$disk_kb" \
+	-v min_disk="$min_disk" -v psi_max="$psi_max" -v reserve="$reserve" 'BEGIN {
+	g = 1073741824; needb = need * g; budget = total * frac / 100
+	if (os == "macos" && pv > 1) print "pressure\tmemory pressure level " pv " (1 = normal)"
+	if (os == "linux" && pv > psi_max) print "pressure\tmemory PSI some avg10 " pv " > " psi_max
+	if (agents + needb > budget) printf "budget\tagents %.1fGB + %sGB > %.1fGB\n", agents / g, need, budget / g
+	if (avail < needb + reserve * g) printf "available\tavailable %.1fGB < %s+%sGB\n", avail / g, need, reserve
+	if (disk_kb / 1048576 < min_disk) printf "disk\tdisk %.1fGB < %sGB\n", disk_kb / 1048576, min_disk
+}')
+
+ok=true
+[ -n "$verdict" ] && ok=false
+
+nums=$(awk -v t="$total_b" -v a="$avail_b" -v g="${agents_b:-0}" -v d="$disk_kb" 'BEGIN {
+	printf "%.2f %.2f %.2f %.2f", t/1073741824, a/1073741824, g/1073741824, d/1048576 }')
+# shellcheck disable=SC2086
+set -- $nums
+total_gb=$1 avail_gb=$2 agents_gb=$3 disk_gb=$4
+
+if [ "$json" = 1 ]; then
+	reasons=$(printf '%s\n' "$verdict" | awk -F'\t' 'NF{printf "%s\"%s\"", (n++?",":""), $1}')
+	pv_json=$pressure_val
+	printf '{"schema_version":%s,"version":"%s","ok":%s,"os":"%s","reasons":[%s],' \
+		"$SCHEMA_VERSION" "$VERSION" "$ok" "$os" "$reasons"
+	printf '"counters":{"total_gb":%s,"available_gb":%s,"agents_gb":%s,"disk_gb":%s,"pressure":{"source":"%s","value":%s}},' \
+		"$total_gb" "$avail_gb" "$agents_gb" "$disk_gb" "$pressure_name" "$pv_json"
+	printf '"thresholds":{"need_gb":%s,"reserve_gb":%s,"max_fraction_pct":%s,"min_disk_gb":%s,"psi_max":%s}}\n' \
+		"$need" "$reserve" "$fraction" "$min_disk" "$psi_max"
+elif [ "$quiet" = 0 ]; then
+	echo "total=${total_gb}GB agents=${agents_gb}GB ${pressure_name}=${pressure_val} available=${avail_gb}GB disk=${disk_gb}GB"
+	if [ "$ok" = true ]; then
+		echo ok
+	else
+		echo "no: $(printf '%s\n' "$verdict" | awk -F'\t' 'NF{printf "%s%s", (n++?"; ":""), $2}')"
+	fi
+fi
+[ "$ok" = true ]

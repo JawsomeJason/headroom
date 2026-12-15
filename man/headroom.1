@@ -1,0 +1,119 @@
+.TH HEADROOM 1 "2026-12-15" "headroom 0.2.0" "User Commands"
+.SH NAME
+headroom \- say whether this machine has room for one more heavy process
+.SH SYNOPSIS
+.B headroom
+[\fB\-\-json\fR] [\fB\-\-quiet\fR] [\fB\-\-need\fR \fIGB\fR] [\fB\-\-help\fR] [\fB\-\-version\fR]
+.SH DESCRIPTION
+.B headroom
+reads the kernel's memory counters and answers one question: will starting one
+more heavy process, such as an AI coding agent with a dev server, push this
+machine into memory pressure?
+It prints the counters and then
+.B ok
+or
+.BR "no: <reasons>" ,
+and the exit status gives the same answer.
+.PP
+On macOS it reads
+.IR kern.memorystatus_vm_pressure_level ,
+the page counts from
+.BR vm_stat (1),
+and the physical footprint of matching processes (resident plus compressed,
+the figure Activity Monitor shows).
+On Linux, including WSL, it reads
+.I /proc/pressure/memory
+(PSI),
+.I MemAvailable
+from
+.IR /proc/meminfo ,
+and the proportional set size (PSS) of matching processes from
+.IR /proc/<pid>/smaps_rollup .
+It never sums RSS, which double counts shared pages and hides compressed memory.
+.PP
+The answer is
+.B ok
+only when every check passes:
+.TP
+pressure
+macOS: pressure level is 1 (normal). Linux: PSI "some" avg10 is at most \fB\-\-psi\-max\fR.
+.TP
+budget
+Agent memory plus \fB\-\-need\fR stays within \fB\-\-max\-fraction\fR percent of RAM.
+.TP
+available
+Reclaimable memory is at least \fB\-\-need\fR plus \fB\-\-reserve\fR. macOS: free + inactive + purgeable pages. Linux: MemAvailable.
+.TP
+disk
+At least \fB\-\-min\-disk\fR GB free on /.
+.SH OPTIONS
+.TP
+.B \-\-json
+Print one JSON object instead of text. Its shape is versioned by
+.I schema_version
+and described in
+.IR headroom.schema.json .
+.TP
+.BR \-q ", " \-\-quiet
+Print nothing in text mode. The exit status is the answer.
+.TP
+.BI \-\-need " GB"
+Memory one more process needs. Default 4.
+.TP
+.BI \-\-max\-fraction " PCT"
+Largest share of RAM agents plus the new process may use. Default 160 on macOS, where footprint counts compressed memory and can sum past 100% of RAM, and 80 on Linux, where PSS cannot.
+.TP
+.BI \-\-reserve " GB"
+Reclaimable memory to keep free beyond \fB\-\-need\fR. Default 3 on macOS, whose
+free + inactive + purgeable count is optimistic, and 0 on Linux, where MemAvailable is already conservative.
+.TP
+.BI \-\-min\-disk " GB"
+Free space needed on /. Default 20.
+.TP
+.BI \-\-psi\-max " PCT"
+Linux only. Largest PSI "some" avg10 that still counts as no pressure. Default 1.
+.TP
+.BI \-\-pattern " REGEX"
+Extended regular expression for the process names that count as agents. Default
+.IR "claude|node|chrom|vitest" .
+.TP
+.BR \-h ", " \-\-help
+Show usage and exit 0.
+.TP
+.BR \-V ", " \-\-version
+Show the version and exit 0.
+.SH ENVIRONMENT
+.TP
+.BR HEADROOM_NEED_GB ", " HEADROOM_RESERVE_GB ", " HEADROOM_MAX_FRACTION ", " HEADROOM_MIN_DISK_GB ", " HEADROOM_PSI_MAX ", " HEADROOM_PATTERN
+Defaults for the matching options. A flag beats the variable.
+.TP
+.B HEADROOM_FOOTPRINT_BIN
+macOS: path of the compiled footprint helper. Without it headroom runs
+.BR top (1),
+which gives the same number in about 0.7 s instead of 0.1 s.
+.SH EXIT STATUS
+.TP
+.B 0
+ok, there is room.
+.TP
+.B 1
+no room.
+.TP
+.B 2
+usage error.
+.TP
+.B 3
+unsupported OS, or a Linux kernel without PSI.
+.SH EXAMPLES
+.nf
+headroom
+headroom --need 6 --json
+ssh other-mac headroom --quiet && start-worker
+HEADROOM_NEED_GB=2 headroom
+.fi
+.SH SEE ALSO
+.BR vm_stat (1),
+.BR top (1),
+.BR proc (5)
+.SH BUGS
+https://github.com/JawsomeJason/headroom/issues
